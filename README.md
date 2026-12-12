@@ -1,6 +1,6 @@
 # Video Editor Skills Kit
 
-A complete, brand-neutral toolkit for turning raw phone / talking-head videos into **captioned, styled short-form Reels**, mining long footage for **hundreds of 30-second clips**, and (optionally) **scheduling the finished posts in HighLevel / GoHighLevel**. It ships as:
+A complete, brand-neutral toolkit: marketing strategy skills (stages of awareness, TOFU / BOFU offers, hooks and content creation) plus editing skills for turning raw phone / talking-head videos into **captioned, styled short-form Reels**, mining long footage for **hundreds of 30-second clips**, and (optionally) **scheduling the finished posts in HighLevel / GoHighLevel**. It ships as:
 
 - **Agent skills** (`skills/`): instructions + helper scripts you can load into Grok Bot, Cursor, Claude or any agent that reads `SKILL.md` folders.
 - **A Python/FFmpeg pipeline** (`pipeline/`): transcription, dead-air cutting, 3 rotating caption/motion styles, 9:16 + 4:5 export, QC and 30-second reel clipping.
@@ -10,16 +10,53 @@ Nothing in this repo contains anyone's footage, transcripts, credentials or acco
 
 ## What's included
 
-| Skill (`skills/`) | What it does |
+**20 skills** in two groups: the *content strategy* skills (who the video is for, what it offers, how it hooks) and the *editing and publishing* skills (how it is cut, captioned, exported and scheduled). Everything is brand-neutral; fill in the YOUR_* placeholders with your own facts.
+
+### A. Awareness, funnels, TOFU / BOFU offers and content creation
+
+| Skill (SKILL.md folder) | What it does |
+|---|---|
+| `awareness-funnels-for-video` | **Start here.** Bridge skill: the 5 stages of awareness (Unaware, Problem Aware, Solution Aware, Product Aware, Most Aware) and TOFU / MOFU / BOFU mapped to the video's hook, length, style (A/B/C), on-screen text, proof and CTA, with a video brief template and checks |
+| `front-end-offer-strategist` | Create TOFU and BOFU offers: lead magnets, SLO / tripwire, stopper offers, value ladder, funnel economics, stages-of-awareness messaging, 7-step process, templates |
+| `hook-and-content-playbooks` | Hook formulas and templates by awareness stage, creator-voice matrix, content categories and rules for a hook bank |
+| `creative-strategist` | Turn campaign goals into creative briefs and test matrices by funnel stage |
+| `ad-copywriter` | Ad primary text, headlines and CTAs by awareness level, with copy frameworks |
+| `funnel-message-match-auditor` | Check that ad, video, landing page, form and follow-up say the same thing |
+| `high-converting-landing-page-builder` | Build the page a video or ad sends people to (section order, copy frameworks, static export for funnel platforms) |
+| `landing-page-cro-analyst` | Audit page structure and conversion; A/B test ideas |
+| `weekly-content-operator` | Weekly content plan: mix by funnel level and stage, platform copy patterns, draft scheduling |
+| `challenge-campaign-operator` | Paid multi-day challenge / webinar campaign framework: phases, show-up sequence, monitoring, report |
+| `challenge-presentation-builder` | Challenge / webinar decks: Big Domino, three secrets, offer stack, slide-by-slide script |
+| `sales-script-playbook` | Bottom-of-funnel sales conversation: offer playbook, script audit, objections |
+| `qualified-lead-scoring` | Score leads by quality to judge TOFU lead sources and campaign ROI |
+| `split-test-evaluator` | Fair verdicts on ad, hook, style and page tests |
+
+### B. Editing, clipping and publishing
+
+| Skill (SKILL.md folder) | What it does |
 |---|---|
 | `premium-reel-styles` | Edit a raw video into a premium Reel with Style A (Premium Gold), B (Clean Minimal) or C (Bold Energetic): cuts, captions, hook title, zooms, cards, b-roll, progress bar, exports, QC |
-| `reel-clipping-30s` | Strategy + scripts to clip 25-35 s self-contained reels from long footage (phone clips, Zoom/webinar recordings) at scale |
+| `reel-clipping-30s` | Strategy + scripts to clip 25-35 s self-contained reels from long footage at scale |
 | `creative-video-editor` | Pre-render creative planning: edit blueprint from a transcript, b-roll vault, b-roll matching and gap report |
 | `video-publisher` | Simple captions, audio-preservation proof, approval package, HighLevel scheduling with dry-run and hold-for-approval |
 | `automated-video-editor` | Intake classification (single / multi-clip / batch), multi-clip merge to 9:16, queue and slot logic |
 | `highlevel-social-planner` | Post/schedule to connected channels through the HighLevel Social Planner API |
 
+How they fit together: strategy decides the **offer** (front-end-offer-strategist) and the **awareness stage**; `awareness-funnels-for-video` turns that into a video brief; hooks come from `hook-and-content-playbooks`; the editing skills build the video; message match is checked; the publisher schedules drafts for approval.
+
 `pipeline/` scripts: see [Pipeline reference](#pipeline-reference).
+
+## Import this repo into your Grok Bot account
+
+Give your Video Editor bot the whole skill set in four steps:
+
+1. **Give the bot the repo.** Send your bot the repo link and say:
+   > Clone this repo onto your machine, keep it checked out, and install every folder in `skills/` as a skill for my Video Editor. Then run `python scripts/check_setup.py` and tell me what is missing.
+2. **Check that all 20 skills were installed.** Ask: "List the skills you now have." You should see the 14 strategy skills and 6 editing and publishing skills named above (plus any skills you already had). If the bot says the repo is empty, the repo owner has not pushed the files yet, or the link is wrong or private: ask the owner to confirm the repo is public (or that you have access) and that the `main` branch contains the `skills/` folder.
+3. **Fill your own facts.** Copy `examples/brand-config.example.json` to `brand-config.json` and tell the bot your brand, offers (one TOFU, one BOFU), avatar, tone, approved claims and CTA. Put keys (such as `GHL_KEY`) in environment variables, never in chat or in the repo.
+4. **Run it.** Drop a raw video in your footage folder and ask: "Use awareness-funnels-for-video: make a Problem Aware TOFU Reel for [OFFER] in Style C, hold it for my approval." The bot will brief, edit, caption, export 9:16 and 4:5, and prepare a draft; nothing is published until you approve.
+
+Manual install into other agents: `./scripts/install_skills.sh <target-skills-dir>` copies **every** folder in `skills/` (see below).
 
 ## Prerequisites
 
@@ -43,7 +80,7 @@ Each `skills/<slug>/` folder contains a `SKILL.md` (name + description front mat
 
 | Agent | How |
 |---|---|
-| **Grok Bot** | Put this repo on the bot's machine (clone it, or give the bot the repo link and ask it to clone it), then ask it to install the folders in `skills/` as skills. Keep the repo checked out: the skills call `pipeline/` and `skills/<slug>/scripts/`. |
+| **Grok Bot** | See [Import this repo into your Grok Bot account](#import-this-repo-into-your-grok-bot-account). In short: have the bot clone the repo, then install the folders in `skills/` as skills. Keep the repo checked out: the skills call `pipeline/` and `skills/<slug>/scripts/`. |
 | **Claude Code** | `./scripts/install_skills.sh ~/.claude/skills` (user level) or `./scripts/install_skills.sh .claude/skills` (project level) |
 | **Cursor** | `./scripts/install_skills.sh .cursor/skills` (check your Cursor version's docs for the current skills location), or paste a SKILL.md into a project rule |
 | **Any other agent** | Copy the folders to wherever it loads skills from, or paste each `SKILL.md` into its system/project instructions. Run commands from the repo root. |
