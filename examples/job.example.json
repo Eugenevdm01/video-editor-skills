@@ -1,0 +1,109 @@
+{
+ "_comment": "Example job.json. Word references: 's:12' = start of word 12, 'e:30+0.2' = end of word 30 + 0.2 s; plain numbers are seconds on the OUTPUT timeline. Use show_words.py to see indexes.",
+ "src": "raw/my_video.mov",
+ "title": "Example Video Title",
+ "slug": "2026-01-01 Example Video Title - Style A",
+ "style": "A",
+ "amap": "0:a:0",
+ "face_y": 760,
+ "pill_text": "WATCH THIS",
+ "outro_sub": "YOUR OFFER NAME",
+ "hook": {
+  "lines": [
+   "FIRST HOOK LINE",
+   "SECOND LINE",
+   "THIRD LINE"
+  ],
+  "end": "e:12+0.2",
+  "pill": "s:8"
+ },
+ "fixes": {
+  "34": "Corrected word",
+  "35": ""
+ },
+ "drop_src": [],
+ "zooms": [
+  [
+   "s:14",
+   "e:20",
+   1.1
+  ]
+ ],
+ "events": [
+  {
+   "type": "broll",
+   "file": "stock_clip_id",
+   "s": "s:21",
+   "e": "e:29+0.1",
+   "in": 1
+  },
+  {
+   "type": "callout",
+   "s": "s:38",
+   "e": "e:42+0.3",
+   "text": "KEY POINT ON SCREEN",
+   "size": 70
+  },
+  {
+   "type": "photo",
+   "file": "stage",
+   "s": "s:50",
+   "e": "e:70",
+   "label": "OPTIONAL LABEL (event, place)"
+  },
+  {
+   "type": "layout",
+   "s": "s:75",
+   "e": "e:95+0.2",
+   "title": "THREE THINGS",
+   "title_at": "s:75",
+   "cards": [
+    [
+     "1",
+     "FIRST POINT",
+     "s:77"
+    ],
+    [
+     "2",
+     "SECOND POINT",
+     "s:82"
+    ],
+    [
+     "3",
+     "THIRD POINT",
+     "s:88"
+    ]
+   ]
+  },
+  {
+   "type": "link",
+   "s": "s:100",
+   "e": "e:104",
+   "text": "MESSAGE THIS PAGE"
+  },
+  {
+   "type": "cta",
+   "s": "s:105",
+   "e": "e:130+0.25",
+   "cards": [
+    [
+     "OFFER LINE ONE",
+     "s:105"
+    ],
+    [
+     "OFFER LINE TWO",
+     "s:115"
+    ]
+   ]
+  },
+  {
+   "type": "outro",
+   "s": "s:131"
+  }
+ ],
+ "flags": [
+  "Anything the reviewer should double-check before posting (claims, prices, names)."
+ ],
+ "source_name": "raw/my_video.mov",
+ "confirm": "Where/when this was recorded."
+}

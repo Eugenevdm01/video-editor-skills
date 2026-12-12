@@ -1,0 +1,141 @@
+{
+  "_readme": "Copy this file to brand-config.json (git-ignored) in the repo root and replace every placeholder. Relative paths are resolved from the repo root.",
+  "brand_name": "YOUR_BRAND",
+  "presenter_name": "YOUR NAME",
+  "mark_text": "YOUR_BRAND",
+  "personal_brand_mark": "YOUR NAME",
+  "cta_text": "Message this page",
+  "default_outro_sub": "YOUR OFFER NAME",
+  "photo_label": "",
+  "timezone": "YOUR_TIMEZONE (e.g. Europe/London, America/New_York)",
+  "styles": {
+    "A": {
+      "name": "Premium Gold",
+      "accent_hex": "#F5C518",
+      "ass_font": "Inter Tight Black"
+    },
+    "B": {
+      "name": "Clean Minimal",
+      "accent_hex": "#2563EB",
+      "ass_font": "Plus Jakarta Sans ExtraBold"
+    },
+    "C": {
+      "name": "Bold Energetic",
+      "accent_hex": "#FF3D30",
+      "ass_font": "Anton"
+    }
+  },
+  "fonts": {
+    "A": {
+      "file": "fonts/InterTight-VariableFont_wght.ttf",
+      "variable": true
+    },
+    "B": {
+      "file": "fonts/PlusJakartaSans-VariableFont_wght.ttf",
+      "variable": true
+    },
+    "C": {
+      "file": "fonts/Anton-Regular.ttf",
+      "variable": false
+    }
+  },
+  "paths": {
+    "ready_dir": "workspace/ready",
+    "stage_dir": "workspace/upload",
+    "progress_log": "workspace/progress.md",
+    "fonts_dir": "fonts",
+    "segmenter_model": "models/selfie_multiclass.tflite",
+    "broll_stock_dir": "workspace/broll/stock",
+    "broll_catalog": "workspace/broll/stock/catalog.json",
+    "photos": {
+      "stage": "workspace/broll/photos/YOUR_EVENT_PHOTO_916.jpg"
+    },
+    "reels_dir": "workspace/reels30"
+  },
+  "name_fixes": [
+    [
+      "(your|yore) (brand|brand's)",
+      "YOUR_BRAND"
+    ],
+    [
+      "(some )?mis-?heard name",
+      "Correct Name"
+    ]
+  ],
+  "reels30": {
+    "target_seconds": 30,
+    "min_seconds": 25,
+    "max_seconds": 35,
+    "dead_air_gap": 0.55,
+    "hook_words": [
+      "why",
+      "how",
+      "what",
+      "secret",
+      "mistake",
+      "never",
+      "stop",
+      "nobody",
+      "biggest",
+      "truth",
+      "if you",
+      "you need",
+      "the problem",
+      "actually",
+      "free",
+      "first",
+      "only",
+      "number"
+    ],
+    "value_words": [
+      "lead",
+      "funnel",
+      "system",
+      "automat",
+      "client",
+      "sales",
+      "money",
+      "business",
+      "ads",
+      "content",
+      "offer",
+      "scale",
+      "price",
+      "value",
+      "customer",
+      "email",
+      "convert"
+    ],
+    "skip_opener_regex": "^(hi|hey|hello)\\b|video (\\w+ )?(of|out of) \\d+",
+    "pillars": {
+      "P1": "YOUR CONTENT PILLAR 1",
+      "P2": "YOUR CONTENT PILLAR 2",
+      "P3": "YOUR CONTENT PILLAR 3"
+    },
+    "banned_words": [
+      "YOUR_URL_OR_KEYWORD_YOU_NEVER_WANT_ON_SCREEN"
+    ]
+  },
+  "social_planner": {
+    "provider": "highlevel",
+    "location_id": "YOUR_LOCATION_ID",
+    "subaccount_name": "YOUR_GHL_SUBACCOUNT",
+    "user_id": "YOUR_GHL_USER_ID",
+    "targets": [
+      "YOUR_FACEBOOK_PAGE_NAME",
+      "YOUR_INSTAGRAM_HANDLE"
+    ],
+    "hold_for_approval": true,
+    "min_minutes_ahead": 60,
+    "posting_slots_local": [
+      "07:00",
+      "18:30"
+    ],
+    "api_key_env_var": "GHL_KEY"
+  },
+  "folders": {
+    "raw_inbox": "YOUR_CLOUD_FOLDER/raw",
+    "finished": "YOUR_CLOUD_FOLDER/ready",
+    "thirty_second_reels": "YOUR_CLOUD_FOLDER/30sec edited reels"
+  }
+}

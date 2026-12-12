@@ -1,0 +1,48 @@
+# raw + rendered media (huge, and often private)
+*.mov
+*.MOV
+*.mp4
+*.m4v
+*.avi
+*.mkv
+*.wav
+*.mp3
+*.aac
+*.webm
+workspace/
+work*/
+raw*/
+ready/
+upload*/
+rendered/
+reels30/tx/
+reels30/jobs/
+# personal config and secrets
+brand-config.json
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+credentials*.json
+# models, fonts you download yourself
+models/*.tflite
+fonts/*.ttf
+fonts/*.otf
+# caches / system
+__pycache__/
+*.pyc
+.cache/
+.venv/
+venv/
+node_modules/
+.DS_Store
+*.log
+# generated per-video artifacts
+transcription*.json
+cut.json
+comp*.mp4
+captions*.ass
+captions*.srt
+base_cut.mov
